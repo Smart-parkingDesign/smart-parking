@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header>
+    <h1>🚘 SMART PARKING</h1>
+    <p>Parking Management System</p>
+</header>
+
+<main>
+
+    <h1>Welcome!</h1>
+    <h2>Find Your Parking Slot</h2>
+
+    <div class="count-box">
+        <div class="available-box">
+            <h2 id="availableCount">0</h2>
+            <p>Available</p>
+        </div>
+
+        <div class="occupied-box">
+            <h2 id="occupiedCount">0</h2>
+            <p>Occupied</p>
+        </div>
+    </div>
+
+    <h2>Select Vehicle</h2>
+
+    <select id="vehicle" onchange="changeVehicle()">
+        <option value="Bike">Bike</option>
+        <option value="Car">Car</option>
+    </select>
+
+    <h2 id="slotHeading">Bike Parking Slots</h2>
+
+    <div id="slotContainer" class="slots"></div>
+
+    <div class="legend">
+        <span>🟢 Available</span>
+        <span>🔴 Occupied</span>
+        <span>🔵 Selected</span>
+    </div>
+
+    <h2>Booking Details</h2>
+
+    <label>Selected Slot</label>
+    <input id="selectedSlot" readonly placeholder="No slot selected">
+
+    <label>Vehicle Type</label>
+    <input id="vehicleDisplay" readonly value="Bike">
+
+    <label>Parking Duration (Hours)</label>
+    <input type="number" id="hours"
+           min="1" value="1" oninput="calculateAmount()">
+
+    <h2>Total Amount: ₹<span id="amount">20</span></h2>
+
+    <button class="confirm" onclick="confirmBooking()">
+        Confirm Booking
+    </button>
+
+    <div id="bookingResult"></div>
+
+    <h2>Emergency Exit</h2>
+
+    <button class="emergency" onclick="emergencyExit()">
+        Emergency Exit
+    </button>
+
+    <button class="logout" onclick="logout()">
+        Logout
+    </button>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
