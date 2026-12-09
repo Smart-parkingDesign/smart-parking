@@ -1,281 +1,230 @@
 
-// PARKING SLOT DATA
-
-const parkingSlots = {
-    Bike: {
-        A1: "available",
-        A2: "occupied",
-        A3: "available",
-        A4: "available",
-        A5: "occupied",
-        A6: "available"
-    },
-
-    Car: {
-        C1: "available",
-        C2: "occupied",
-        C3: "available",
-        C4: "available",
-        C5: "occupied",
-        C6: "available"
-    }
-};
+const bikeSlots = ["B1", "B2", "B3", "B4", "B5", "B6"];
+const carSlots = ["C1", "C2", "C3", "C4", "C5", "C6"];
 
 let selectedSlot = null;
-let bookingConfirmed = false;
-let bookedVehicle = null;
-let bookedSlot = null;
+let currentVehicle = "Bike";
 
+let parkingData = JSON.parse(localStorage.getItem("parkingData")) || {
+    Bike: {},
+    Car: {}
+};
 
-// CHANGE VEHICLE
+let activeBooking = JSON.parse(localStorage.getItem("activeBooking")) || null;
+
+function saveData() {
+    localStorage.setItem("parkingData", JSON.stringify(parkingData));
+    localStorage.setItem("activeBooking", JSON.stringify(activeBooking));
+}
 
 function changeVehicle() {
-
-    if (bookingConfirmed) {
-        alert("Cancel your current booking first.");
-        document.getElementById("vehicle").value = bookedVehicle;
-        return;
-    }
-
+    currentVehicle = document.getElementById("vehicle").value;
     selectedSlot = null;
 
-    document.getElementById("selectedSlot").value = "";
-    document.getElementById("vehicleDisplay").value =
-        document.getElementById("vehicle").value;
+    document.getElementById("selectedSlot").textContent = "None";
+    document.getElementById("vehicleDisplay").textContent = currentVehicle;
+    document.getElementById("slotHeading").textContent =
+        currentVehicle + " Parking Slots";
 
-    document.getElementById("bookingResult").innerHTML = "";
+    document.getElementById("rateInfo").textContent =
+        currentVehicle === "Bike" ? "Bike: ₹25/hour" : "Car: ₹60/hour";
 
-    renderSlots();
+    displaySlots();
     calculateAmount();
 }
 
-
-// DISPLAY SLOTS
-
-function renderSlots() {
-
-    let vehicle = document.getElementById("vehicle").value;
-
-    let container = document.getElementById("slotContainer");
+function displaySlots() {
+    const container = document.getElementById("slotContainer");
+    const slots = currentVehicle === "Bike" ? bikeSlots : carSlots;
 
     container.innerHTML = "";
 
-    document.getElementById("slotHeading").innerText =
-        vehicle + " Parking Slots";
+    slots.forEach(slot => {
+        const button = document.createElement("button");
+        button.className = "slot";
+        button.textContent = slot;
 
-    let slots = parkingSlots[vehicle];
-
-    for (let slot in slots) {
-
-        let button = document.createElement("button");
-
-        button.innerText = slot;
-
-        button.className = "slot " + slots[slot];
-
-        if (slots[slot] === "occupied") {
+        if (parkingData[currentVehicle][slot]) {
+            button.classList.add("occupied");
+            button.textContent = slot + " Occupied";
             button.disabled = true;
-        }
+        } else {
+            if (selectedSlot === slot) {
+                button.classList.add("selected");
+            }
 
-        if (selectedSlot === slot) {
-            button.classList.remove("available");
-            button.classList.add("selected");
+            button.onclick = () => selectSlot(slot);
         }
-
-        button.onclick = function() {
-            selectSlot(slot);
-        };
 
         container.appendChild(button);
-    }
+    });
 
     updateCounts();
 }
 
-
-// SELECT SLOT
-
 function selectSlot(slot) {
-
-    let vehicle = document.getElementById("vehicle").value;
-
-    if (bookingConfirmed) {
-        alert("Cancel current booking first.");
-        return;
-    }
-
-    if (parkingSlots[vehicle][slot] !== "available") {
-        alert("Slot is occupied!");
-        return;
-    }
-
     selectedSlot = slot;
-
-    document.getElementById("selectedSlot").value = slot;
-
-    renderSlots();
+    document.getElementById("selectedSlot").textContent = slot;
+    displaySlots();
 }
-
-
-// UPDATE COUNTS
 
 function updateCounts() {
+    const bikeOccupied = Object.keys(parkingData.Bike).length;
+    const carOccupied = Object.keys(parkingData.Car).length;
 
-    let vehicle = document.getElementById("vehicle").value;
+    document.getElementById("bikeAvailable").textContent =
+        bikeSlots.length - bikeOccupied;
 
-    let slots = Object.values(parkingSlots[vehicle]);
+    document.getElementById("bikeOccupied").textContent = bikeOccupied;
 
-    let available = slots.filter(
-        s => s === "available"
-    ).length;
+    document.getElementById("carAvailable").textContent =
+        carSlots.length - carOccupied;
 
-    let occupied = slots.filter(
-        s => s === "occupied"
-    ).length;
-
-    document.getElementById("availableCount").innerText =
-        available;
-
-    document.getElementById("occupiedCount").innerText =
-        occupied;
+    document.getElementById("carOccupied").textContent = carOccupied;
 }
-
-
-// CALCULATE AMOUNT
 
 function calculateAmount() {
+    const startDate = document.getElementById("startDate").value;
+    const startTime = document.getElementById("startTime").value;
+    const endDate = document.getElementById("endDate").value;
+    const endTime = document.getElementById("endTime").value;
 
-    let vehicle = document.getElementById("vehicle").value;
+    const base = currentVehicle === "Bike" ? 20 : 50;
+    const extra = currentVehicle === "Bike" ? 5 : 10;
+    const rate = base + extra;
 
-    let hours = Number(document.getElementById("hours").value);
+    document.getElementById("baseAmount").textContent = base;
+    document.getElementById("extraAmount").textContent = extra;
+    document.getElementById("rateInfo").textContent =
+        currentVehicle + ": ₹" + rate + "/hour";
 
-    let rate = vehicle === "Bike" ? 20 : 40;
+    if (!startDate || !startTime || !endDate || !endTime) {
+        document.getElementById("duration").textContent = "0";
+        document.getElementById("amount").textContent = "0";
+        return 0;
+    }
 
-    let amount = hours >= 1 && Number.isInteger(hours)
-        ? hours * rate : 0;
+    const start = new Date(startDate + "T" + startTime);
+    const end = new Date(endDate + "T" + endTime);
 
-    document.getElementById("amount").innerText = amount;
+    const milliseconds = end - start;
+
+    if (milliseconds <= 0) {
+        document.getElementById("duration").textContent = "Invalid";
+        document.getElementById("amount").textContent = "0";
+        return 0;
+    }
+
+    const hours = Math.ceil(milliseconds / (1000 * 60 * 60));
+    const total = hours * rate;
+
+    document.getElementById("duration").textContent = hours;
+    document.getElementById("amount").textContent = total;
+
+    return total;
 }
-
-
-// CONFIRM BOOKING
 
 function confirmBooking() {
-
-    if (bookingConfirmed) {
-        alert("Booking already exists!");
-        return;
-    }
-
-    let vehicle = document.getElementById("vehicle").value;
-
-    let hours = Number(document.getElementById("hours").value);
-
-    let amount = Number(document.getElementById("amount").innerText);
+    const result = document.getElementById("bookingResult");
 
     if (!selectedSlot) {
-        alert("Please select an available slot!");
+        result.textContent = "Please select a parking slot!";
         return;
     }
 
-    if (hours < 1 || !Number.isInteger(hours)) {
-        alert("Enter valid parking hours!");
+    if (activeBooking) {
+        result.textContent = "You already have an active booking. Cancel it first.";
         return;
     }
 
-    if (parkingSlots[vehicle][selectedSlot] !== "available") {
-        alert("Slot is not available!");
+    const startDate = document.getElementById("startDate").value;
+    const startTime = document.getElementById("startTime").value;
+    const endDate = document.getElementById("endDate").value;
+    const endTime = document.getElementById("endTime").value;
+
+    if (!startDate || !startTime || !endDate || !endTime) {
+        result.textContent = "Please select parking date and time.";
         return;
     }
 
-    bookedVehicle = vehicle;
-    bookedSlot = selectedSlot;
+    const total = calculateAmount();
 
-    parkingSlots[vehicle][selectedSlot] = "occupied";
+    if (total <= 0) {
+        result.textContent = "Please enter a valid exit date and time.";
+        return;
+    }
 
-    bookingConfirmed = true;
+    if (parkingData[currentVehicle][selectedSlot]) {
+        result.textContent = "This slot is already occupied!";
+        return;
+    }
 
-    renderSlots();
+    const booking = {
+        vehicle: currentVehicle,
+        slot: selectedSlot,
+        startDate,
+        startTime,
+        endDate,
+        endTime,
+        amount: total
+    };
 
-    document.getElementById("bookingResult").innerHTML = `
-        <h3>Booking Successful!</h3>
+    parkingData[currentVehicle][selectedSlot] = booking;
+    activeBooking = booking;
 
-        <p>Vehicle: ${vehicle}</p>
-        <p>Slot: ${bookedSlot}</p>
-        <p>Duration: ${hours} Hours</p>
-        <p>Total Amount: ₹${amount}</p>
-        <p>Status: Pending Payment</p>
+    saveData();
+    displaySlots();
 
-        <button class="payment" onclick="payNow()">
-            Proceed to Payment
-        </button>
-
-        <button class="cancel" onclick="cancelBooking()">
-            Cancel Booking
-        </button>
-    `;
+    result.textContent =
+        "Booking Successful! Slot: " + selectedSlot +
+        " | Amount: ₹" + total;
 }
-
-
-// CANCEL BOOKING
 
 function cancelBooking() {
+    const result = document.getElementById("bookingResult");
 
-    if (!bookingConfirmed) return;
+    if (!activeBooking) {
+        result.textContent = "No active booking found.";
+        return;
+    }
 
-    let answer = confirm(
-        "Are you sure you want to cancel booking?"
-    );
-
-    if (!answer) return;
-
-    parkingSlots[bookedVehicle][bookedSlot] = "available";
-
-    bookingConfirmed = false;
-
+    delete parkingData[activeBooking.vehicle][activeBooking.slot];
+    activeBooking = null;
     selectedSlot = null;
-    bookedSlot = null;
-    bookedVehicle = null;
 
-    document.getElementById("selectedSlot").value = "";
+    saveData();
+    changeVehicle();
 
-    document.getElementById("bookingResult").innerHTML =
-        "<h3>Booking Cancelled Successfully!</h3>";
-
-    renderSlots();
-
-    alert("Booking cancelled!");
+    result.textContent = "Booking cancelled successfully.";
 }
-
-
-// PAYMENT
-
-function payNow() {
-    alert("Payment gateway will be connected next.");
-}
-
-
-// EMERGENCY EXIT
 
 function emergencyExit() {
-
-    if (confirm("Are you sure you need emergency exit?")) {
-        alert("Emergency exit request submitted!");
+    if (!activeBooking) {
+        document.getElementById("bookingResult").textContent =
+            "No active booking found.";
+        return;
     }
+
+    delete parkingData[activeBooking.vehicle][activeBooking.slot];
+    activeBooking = null;
+    selectedSlot = null;
+
+    saveData();
+    changeVehicle();
+
+    document.getElementById("bookingResult").textContent =
+        "Emergency exit completed. Slot is now available.";
 }
-
-
-// LOGOUT
 
 function logout() {
     window.location.href = "index.html";
 }
 
+document.addEventListener("DOMContentLoaded", function() {
+    ["startDate", "startTime", "endDate", "endTime"].forEach(id => {
+        document.getElementById(id).addEventListener("input", calculateAmount);
+    });
 
-// START
-
-document.getElementById("vehicleDisplay").value = "Bike";
-
-renderSlots();
-calculateAmount();
-
+    displaySlots();
+    calculateAmount();
+});

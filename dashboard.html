@@ -1,86 +1,97 @@
-
+l
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Parking Dashboard</title>
-    <link rel="stylesheet" href="dashboard.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Parking Dashboard</title>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
 
 <header>
-    <h1>🚘 SMART PARKING</h1>
-    <p>Parking Management System</p>
+    <h2>🚗 Smart Parking</h2>
+    <button onclick="logout()">Logout</button>
 </header>
 
 <main>
+<section class="welcome">
+    <h1>Parking Dashboard</h1>
+    <p>Book your parking slot easily</p>
+</section>
 
-    <h1>Welcome!</h1>
-    <h2>Find Your Parking Slot</h2>
-
-    <div class="count-box">
-        <div class="available-box">
-            <h2 id="availableCount">0</h2>
-            <p>Available</p>
-        </div>
-
-        <div class="occupied-box">
-            <h2 id="occupiedCount">0</h2>
-            <p>Occupied</p>
-        </div>
+<section class="counts">
+    <div class="count-card">
+        <h3>Bike Available</h3>
+        <p id="bikeAvailable">6</p>
     </div>
+    <div class="count-card">
+        <h3>Bike Occupied</h3>
+        <p id="bikeOccupied">0</p>
+    </div>
+    <div class="count-card">
+        <h3>Car Available</h3>
+        <p id="carAvailable">6</p>
+    </div>
+    <div class="count-card">
+        <h3>Car Occupied</h3>
+        <p id="carOccupied">0</p>
+    </div>
+</section>
 
+<section class="panel">
     <h2>Select Vehicle</h2>
-
     <select id="vehicle" onchange="changeVehicle()">
         <option value="Bike">Bike</option>
         <option value="Car">Car</option>
     </select>
 
     <h2 id="slotHeading">Bike Parking Slots</h2>
+    <p class="legend">
+        <span class="available-dot"></span> Available
+        <span class="occupied-dot"></span> Occupied
+        <span class="selected-dot"></span> Selected
+    </p>
 
     <div id="slotContainer" class="slots"></div>
+    <p>Selected Slot: <strong id="selectedSlot">None</strong></p>
+    <p>Vehicle: <strong id="vehicleDisplay">Bike</strong></p>
+</section>
 
-    <div class="legend">
-        <span>🟢 Available</span>
-        <span>🔴 Occupied</span>
-        <span>🔵 Selected</span>
+<section class="panel">
+    <h2>Parking Date & Time</h2>
+
+    <label>Parking Start Date</label>
+    <input type="date" id="startDate">
+
+    <label>Entry Time</label>
+    <input type="time" id="startTime">
+
+    <label>Parking Exit Date</label>
+    <input type="date" id="endDate">
+
+    <label>Exit Time</label>
+    <input type="time" id="endTime">
+
+    <button class="calculate-btn" onclick="calculateAmount()">Calculate Amount</button>
+
+    <div class="amount-box">
+        <p>Base Amount: ₹<span id="baseAmount">0</span></p>
+        <p>Extra Amount: ₹<span id="extraAmount">0</span></p>
+        <p>Parking Duration: <span id="duration">0</span> hour(s)</p>
+        <h2>Total Amount: ₹<span id="amount">0</span></h2>
+        <p id="rateInfo">Bike: ₹25/hour</p>
     </div>
 
-    <h2>Booking Details</h2>
+    <button class="book-btn" onclick="confirmBooking()">Confirm Booking</button>
+    <button class="cancel-btn" onclick="cancelBooking()">Cancel Booking</button>
+    <button class="emergency-btn" onclick="emergencyExit()">Emergency Exit</button>
 
-    <label>Selected Slot</label>
-    <input id="selectedSlot" readonly placeholder="No slot selected">
-
-    <label>Vehicle Type</label>
-    <input id="vehicleDisplay" readonly value="Bike">
-
-    <label>Parking Duration (Hours)</label>
-    <input type="number" id="hours"
-           min="1" value="1" oninput="calculateAmount()">
-
-    <h2>Total Amount: ₹<span id="amount">20</span></h2>
-
-    <button class="confirm" onclick="confirmBooking()">
-        Confirm Booking
-    </button>
-
-    <div id="bookingResult"></div>
-
-    <h2>Emergency Exit</h2>
-
-    <button class="emergency" onclick="emergencyExit()">
-        Emergency Exit
-    </button>
-
-    <button class="logout" onclick="logout()">
-        Logout
-    </button>
-
+    <p id="bookingResult"></p>
+</section>
 </main>
 
 <script src="script.js"></script>
-
 </body>
 </html>
+

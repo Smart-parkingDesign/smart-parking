@@ -1,82 +1,77 @@
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: cursive;
-    background: #10182c;
+    margin: 0;
+    padding: 0;
+    background: #080b1a;
     color: white;
+    font-family: Arial, sans-serif;
 }
 
 header {
-    background: #172943;
+    background: #111a35;
     text-align: center;
-    padding: 35px 10px;
+    padding: 20px 10px;
 }
 
 header h1 {
-    color: #38bdf8;
-    font-size: 32px;
+    margin: 0;
+    font-size: 28px;
 }
 
 header p {
-    margin-top: 20px;
-    font-size: 22px;
+    margin-bottom: 0;
 }
 
 main {
-    padding: 30px 20px;
+    max-width: 750px;
+    margin: auto;
+    padding: 20px;
 }
 
-main > h1 {
-    margin: 35px 0;
-    font-size: 40px;
-}
-
-h2 {
-    margin: 25px 0 15px;
+h1, h2, h3 {
+    margin-top: 25px;
 }
 
 .count-box {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin: 25px 0;
+    display: flex;
+    gap: 12px;
+    margin: 15px 0;
 }
 
-.count-box div {
-    padding: 35px 10px;
+.available-box,
+.occupied-box {
+    flex: 1;
+    padding: 20px 8px;
     text-align: center;
-    border-radius: 15px;
-}
-
-.count-box h2 {
-    font-size: 40px;
-}
-
-.count-box p {
-    font-size: 21px;
+    border-radius: 18px;
 }
 
 .available-box {
-    background: #14532d;
+    background: #07532e;
 }
 
 .occupied-box {
-    background: #991b1b;
+    background: #811b24;
 }
 
-select, input {
+.count-box h2 {
+    font-size: 35px;
+    margin: 5px;
+}
+
+select,
+input {
     width: 100%;
-    padding: 18px;
-    border-radius: 10px;
+    padding: 17px;
+    margin: 10px 0 18px;
     border: 1px solid #aaa;
-    margin: 10px 0;
+    border-radius: 12px;
     font-size: 17px;
-    background: #f1f1f1;
+    background: #fff;
     color: #111;
 }
 
@@ -88,67 +83,273 @@ select, input {
 }
 
 .slot {
-    padding: 22px 5px;
+    min-height: 95px;
     border: none;
-    border-radius: 10px;
-    font-size: 18px;
+    border-radius: 15px;
+    font-size: 23px;
     font-weight: bold;
     color: white;
+    cursor: pointer;
 }
 
-.available {
-    background: #16a34a;
+.slot.available {
+    background: #075d32;
 }
 
-.occupied {
-    background: #dc2626;
-    opacity: 0.8;
+.slot.occupied {
+    background: #a51e27;
+    cursor: not-allowed;
 }
 
-.selected {
-    background: #2563eb;
+.slot.selected {
+    background: #0862a9;
+    border: 3px solid #74c8ff;
+}
+
+.slot:disabled {
+    opacity: 1;
 }
 
 .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 15px;
     margin: 20px 0;
-    font-size: 14px;
 }
 
-.confirm, .cancel, .payment,
-.emergency, .logout {
+button.confirm,
+button.emergency,
+button.logout {
     width: 100%;
-    padding: 15px;
+    padding: 17px;
     border: none;
-    border-radius: 8px;
-    color: white;
+    border-radius: 12px;
+    margin: 10px 0;
     font-size: 17px;
-    margin-top: 12px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
 }
 
 .confirm {
-    background: #2563eb;
-}
-
-.cancel {
-    background: #dc2626;
-}
-
-.payment {
-    background: #16a34a;
+    background: #0875c9;
 }
 
 .emergency {
-    background: #dc2626;
+    background: #d97706;
 }
 
 .logout {
-    background: #475569;
+    background: #a51e27;
 }
 
 #bookingResult {
-    margin-top: 20px;
-    line-height: 1.9;
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 10px;
+    line-height: 1.7;
 }
+
+@media(max-width: 400px) {
+    main {
+        padding: 12px;
+    }
+
+    .slots {
+        gap: 10px;
+    }
+
+    .slot {
+        min-height: 80px;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #123c35;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header button {
+    background: white;
+    color: #123c35;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+main {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.welcome {
+    background: #dcefe8;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.welcome h1 {
+    margin-bottom: 8px;
+}
+
+.counts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.count-card {
+    background: white;
+    padding: 18px 10px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.count-card h3 {
+    font-size: 14px;
+}
+
+.count-card p {
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 8px;
+    color: #08785c;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.panel h2 {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 16px;
+    background: white;
+}
+
+.slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.slot {
+    padding: 20px 8px;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #b7ebc6;
+    color: #14532d;
+}
+
+.slot.occupied {
+    background: #fecaca;
+    color: #991b1b;
+    cursor: not-allowed;
+}
+
+.slot.selected {
+    background: #2563eb;
+    color: white;
+}
+
+.legend {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.legend span {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-left: 8px;
+}
+
+.available-dot { background: #22c55e; }
+.occupied-dot { background: #ef4444; }
+.selected-dot { background: #2563eb; }
+
+.amount-box {
+    background: #f0fdf4;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 18px 0;
+    line-height: 2;
+}
+
+button {
+    font-size: 15px;
+}
+
+.calculate-btn, .book-btn, .cancel-btn, .emergency-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.calculate-btn { background: #2563eb; }
+.book-btn { background: #08785c; }
+.cancel-btn { background: #64748b; }
+.emergency-btn { background: #dc2626; }
+
+#bookingResult {
+    margin-top: 15px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .counts {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel {
+        padding: 17px;
+    }
+}
+
+
